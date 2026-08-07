@@ -30,6 +30,7 @@ SessionManagementScreen {
      */
 
     readonly property alias mainPasswordBox: passwordBox
+    readonly property alias mainPasswordInput: silentPasswordInput.input
     property bool lockScreenUiVisible: false
     property alias showPassword: passwordBox.showPassword
 
@@ -49,7 +50,7 @@ SessionManagementScreen {
     }
 
     function startLogin() {
-        const password = passwordBox.text;
+        const password = silentPasswordInput.text;
         loginButton.forceActiveFocus();
         passwordResult(password);
     }
@@ -143,6 +144,8 @@ SessionManagementScreen {
             height: 0
             text: PasswordSync.password
             focus: false
+            Keys.onEnterPressed: if (lockScreenUiVisible) startLogin()
+            Keys.onReturnPressed: if (lockScreenUiVisible) startLogin()
         }
 
         // Binding: sync passwordBox.text → PasswordSync.password
@@ -156,7 +159,7 @@ SessionManagementScreen {
         Connections {
             target: root
             function onClearPassword() {
-                passwordBox.forceActiveFocus();
+                silentPasswordInput.input.forceActiveFocus();
                 passwordBox.text = "";
                 passwordBox.text = Qt.binding(() => PasswordSync.password);
                 silentPasswordInput.text = "";

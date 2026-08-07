@@ -84,7 +84,7 @@ Item {
         }
         function onPromptForSecretChanged(msg) {
             mainBlock.showPassword = false;
-            mainBlock.mainPasswordBox.forceActiveFocus();
+            mainBlock.mainPasswordInput.forceActiveFocus();
         }
     }
 
@@ -116,7 +116,7 @@ Item {
         id: lockScreenRoot
 
         property bool uiVisible: false
-        property bool blockUI: containsMouse && (mainStack.depth > 1 || mainBlock.mainPasswordBox.text.length > 0 || inputPanel.keyboardActive)
+        property bool blockUI: containsMouse && (mainStack.depth > 1 || mainBlock.mainPasswordInput.text.length > 0 || inputPanel.keyboardActive)
 
         x: parent.x
         y: parent.y
@@ -321,8 +321,8 @@ Item {
 
                 StackView.onStatusChanged: {
                     if (StackView.status === StackView.Activating) {
-                        mainPasswordBox.clear();
-                        mainPasswordBox.focus = true;
+                        mainPasswordInput.clear();
+                        mainPasswordInput.focus = true;
                         root.notification = "";
                     }
                 }
@@ -386,7 +386,7 @@ Item {
             screenRoot: lockScreenRoot
             mainStack: mainStack
             mainBlock: mainBlock
-            passwordField: mainBlock.mainPasswordBox
+            passwordField: mainBlock.mainPasswordInput
         }
 
         Loader {
@@ -420,7 +420,7 @@ Item {
                 text: i18ndc("plasma_shell_org.kde.plasma.desktop", "Button to show/hide virtual keyboard", "Virtual Keyboard")
                 icon.name: inputPanel.keyboardActive ? "input-keyboard-virtual-on" : "input-keyboard-virtual-off"
                 onClicked: {
-                    mainBlock.mainPasswordBox.forceActiveFocus();
+                    mainBlock.mainPasswordInput.forceActiveFocus();
                     inputPanel.showHide();
                 }
 
